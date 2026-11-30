@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Pasquale Marra">
+<meta property="og:description" content="PhD candidate in robotics at IIT, working on tactile control of anthropomorphic robot hands.">
+<meta property="og:image" content="https://pasmarra.github.io/assets/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' y='1' width='4' height='4' rx='1' fill='%23e9a23b'/%3E%3Crect x='7' y='1' width='4' height='4' rx='1' fill='%23d2412a'/%3E%3Crect x='1' y='7' width='4' height='4' rx='1' fill='%23d3d9df'/%3E%3Crect x='7' y='7' width='4' height='4' rx='1' fill='%23e9a23b'/%3E%3C/svg%3E">
+<title>Pasquale Marra</title>
+<meta name="description" content="Pasquale Marra, PhD candidate in robotics at IIT working on tactile control of anthropomorphic robot hands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #eef1f4;
+  --surface: #f8fafb;
+  --ink: #131c26;
+  --muted: #56636f;
+  --line: #d3d9df;
+  --accent: #1f47c9;
+  --heat-lo: #dde3ea;
+  --heat-mid: #e9a23b;
+  --heat-hi: #d2412a;
+  --robot: #fbfcfd; --robot-trim: #2457b8; --visor: #1b2430; --box: #cfa874; --box-edge: #8c6a3d; --table: #c9b79c; --table-edge: #9c8a6f;
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151c; --surface: #151d26; --ink: #e5eaf0; --muted: #94a1ae; --line: #26313d;
+    --accent: #8aa6ff; --heat-lo: #1c2631; --heat-mid: #e0962f; --heat-hi: #ff6a4d; --robot: #dfe5ec; --robot-trim: #5d8cf0; --visor: #0b1016; --box: #a98552; --box-edge: #6e5532; --table: #4a4034; --table-edge: #322b22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #151d26; --ink: #e5eaf0; --muted: #94a1ae; --line: #26313d;
+  --accent: #8aa6ff; --heat-lo: #1c2631; --heat-mid: #e0962f; --heat-hi: #ff6a4d; --robot: #dfe5ec; --robot-trim: #5d8cf0; --visor: #0b1016; --box: #a98552; --box-edge: #6e5532; --table: #4a4034; --table-edge: #322b22;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 40px;
+  align-items: end;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 8vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.lede {
+  font-size: 19px;
+  line-height: 1.5;
+  max-width: 34em;
+  margin: 0;
+  color: var(--ink);
+}
+.lede em { font-style: normal; color: var(--accent); }
+
+.press-box { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+#press-scene { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.press-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.press-btn {
+  font: 600 13.5px var(--font-body); letter-spacing: 0.02em;
+  color: var(--surface); background: var(--accent); border: 0; border-radius: 999px;
+  padding: 9px 20px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; transition: transform .08s ease;
+}
+.press-btn[aria-pressed="true"] { transform: scale(0.96); }
+.press-meter { flex: 1 1 120px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; min-width: 80px; }
+.press-meter span { display: block; height: 100%; width: 0; background: var(--accent); }
+.press-cap {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; width: 10ch; text-align: right;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 40px;
+}
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 22px; }
+.portrait {
+  width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%;
+  border-radius: 6px; display: block; background: var(--surface);
+  filter: saturate(0.9);
+}
+.rail h2 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.rail p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.rail address { font-style: normal; font-size: 14.5px; line-height: 1.5; }
+.email-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.email { font-family: var(--font-mono); font-size: 13.5px; user-select: all; word-break: break-all; }
+.copy {
+  font: 500 12px var(--font-mono); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.links { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.links a { display: inline-flex; align-items: center; gap: 8px; }
+.links svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+  display: flex; align-items: baseline; gap: 12px;
+}
+section h2 small { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+.prose p { margin: 0 0 14px; max-width: 65ch; }
+.prose p:last-child { margin-bottom: 0; }
+
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-top: 24px; }
+.theme { background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.theme b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.theme span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+.pubs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pub { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.pub:last-child { border-bottom: 1px solid var(--line); }
+.venue { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.4; color: var(--muted); padding-top: 3px; }
+.venue b { display: block; font-weight: 500; color: var(--ink); font-size: 14px; }
+.pub-title { font-weight: 600; font-size: 17px; line-height: 1.4; margin: 0 0 4px; text-wrap: pretty; }
+.authors { font-size: 14.5px; color: var(--muted); margin: 0; }
+.authors .me { color: var(--ink); font-weight: 600; }
+.pub-meta { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.pub-links a { font-family: var(--font-mono); font-size: 12px; text-decoration: none; border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; background: var(--surface); }
+.pub-links a:hover { border-color: var(--accent); }
+
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+.tl li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
+.when { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.what h3 { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.4; }
+.what .org { font-size: 14.5px; color: var(--muted); margin: 2px 0 8px; }
+.what p { margin: 0; font-size: 15px; max-width: 62ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 7px; }
+.current .when { color: var(--accent); }
+
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.skills h3 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.skills ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.8; }
+
+.events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.events li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.events li:last-child { border-bottom: 1px solid var(--line); }
+.events b { font-weight: 600; }
+.events span { color: var(--muted); }
+
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .masthead { grid-template-columns: 1fr; gap: 28px; }
+  .layout { grid-template-columns: 1fr; gap: 40px; }
+  .rail { position: static; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px 22px; }
+  .rail .portrait { grid-row: span 3; }
+}
+@media (max-width: 600px) {
+  .wrap { padding-block: 24px 48px; }
+  .rail { grid-template-columns: 1fr; }
+  .rail .portrait { width: 140px; grid-row: auto; }
+  .themes, .skills { grid-template-columns: 1fr; }
+  .pub, .tl li, .
+</head>
+<body>
+events li { grid-template-columns: 1fr; gap: 6px; }
+  .lede { font-size: 17px; }
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Humanoid Sensing and Perception · IIT Genova</p>
+      <h1>Pasquale<br>Marra</h1>
+      <p class="lede">PhD candidate in robotics. I use tactile sensing to let humanoid robots <em>feel</em> what they grasp and work alongside people.</p>
+    </div>
+    <div class="press-box">
+      <canvas id="press-scene" role="img" aria-label="A humanoid robot behind a table squeezes a box with both hands; arrows at each fingertip show the contact pressure"></canvas>
+      <div class="press-bar">
+        <button class="press-btn" id="press-btn" type="button" aria-pressed="false">Hold to press</button>
+        <div class="press-meter" aria-hidden="true"><span id="press-meter"></span></div>
+        <span class="press-cap" id="press-readout" aria-live="off">F = 0.0 N</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Pasquale Marra">
+      <div>
+        <h2>Position</h2>
+        <p>PhD Candidate, Robotics and Intelligent Machines (DRIM)<br>Humanoid Sensing and Perception Lab<br>Istituto Italiano di Tecnologia</p>
+      </div>
+      <div>
+        <h2>Office</h2>
+        <address>Via San Quirico 19D<br>16163 Genova, Italy</address>
+      </div>
+      <div>
+        <h2>Email</h2>
+        <div class="email-row">
+          <span class="email" id="email">pasquale.marra@iit.it</span>
+          <button class="copy" id="copy" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/PasMarra" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github.com/PasMarra</a>
+        <a href="https://it.linkedin.com/in/pasquale-marra-62b534243" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zM4.94 13.4V6.17h-2.4v7.23h2.4zM3.74 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm2.53 8.22h2.4V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.28 0-1.85.7-2.17 1.2v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></svg>LinkedIn</a>
+      </div>
+    </aside>
+
+    <main>
+      <section id="about" class="prose">
+        <h2>About</h2>
+        <p>I am a PhD candidate in the national PhD program in Robotics and Intelligent Machines, run with the University of Genova, and I work in the Humanoid Sensing and Perception group at the Istituto Italiano di Tecnologia. My research is on controlling anthropomorphic hands equipped with tactile sensors.</p>
+        <p>Before the PhD I was a research fellow in the same group, writing the hand controllers and grasp planners for the ergoCub humanoid and characterising its tactile sensors. Earlier I worked in automotive software at Teoresi, and did my master's thesis at the ICAROS Center in Naples on model predictive control for autonomous suturing with the da Vinci Research Kit.</p>
+        <div class="themes">
+          <div class="theme"><b>Force-aware grasping</b><span>Multi-fingered control that regulates contact forces on humanoid hands.</span></div>
+          <div class="theme"><b>Tactile handover</b><span>Temporal touch encoding and compliance to read human intent during bimanual handover.</span></div>
+          <div class="theme"><b>Touch + vision</b><span>Proprioception and multi-contact touch for 3D reconstruction under hand occlusion.</span></div>
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>Publications <small>4 papers</small></h2>
+        <ul class="pubs">
+          <li class="pub">
+            <div class="venue"><b>Humanoids</b>2026</div>
+            <div>
+              <p class="pub-title">Temporal Tactile Encoding and Compliance for Intent-Aware Robot-to-Human Bimanual Handover</p>
+              <p class="authors"><span class="me">P. Marra</span>, S. Berti, G. M. Caddeo, L. Natale</p>
+              <p class="pub-meta">IEEE-RAS International Conference on Humanoid Robots</p>
+              <p class="pub-links"><a href="https://hsp-iit.github.io/temporal-tactile-bimanual-handover/" target="_blank" rel="noopener">Project page</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="venue"><b>ECCV</b>2026</div>
+            <div>
+              <p class="pub-title">Physically Grounded 3D Generative Reconstruction under Hand Occlusion using Proprioception and Multi-Contact Touch</p>
+              <p class="authors">G. M. Caddeo, <span class="me">P. Marra</span>, L. Natale</p>
+              <p class="pub-meta">European Conference on Computer Vision</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2604.09100" target="_blank" rel="noopener">arXiv:2604.09100</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="venue"><b>ICRA</b>2026</div>
+            <div>
+              <p class="pub-title">Multifingered Force-Aware Control for Humanoid Robots</p>
+              <p class="authors"><span class="me">P. Marra</span>, G. M. Caddeo, U. Pattacini, L. Natale</p>
+              <p class="pub-meta">IEEE International Conference on Robotics and Automation</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2603.08142" target="_blank" rel="noopener">arXiv:2603.08142</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <div class="venue"><b>T-MRB</b>2024</div>
+            <div>
+              <p class="pub-title">MPC for Suturing Stitch Automation</p>
+              <p class="authors"><span class="me">P. Marra</span>, S. Hussain, M. Caianiello, F. Ficuciello</p>
+              <p class="pub-meta">IEEE Transactions on Medical Robotics and Bionics, vol. 6, no. 4, pp. 1468–1477</p>
+              <p class="pub-links"><a href="https://ieeexplore.ieee.org/document/10704690" target="_blank" rel="noopener">IEEE Xplore</a><a href="https://doi.org/10.1109/TMRB.2024.3472796" target="_blank" rel="noopener">doi:10.1109/TMRB.2024.3472796</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <ol class="tl">
+          <li class="current">
+            <div class="when">Nov 2024 – now</div>
+            <div class="what">
+              <h3>PhD Candidate</h3>
+              <p class="org">Istituto Italiano di Tecnologia &amp; University of Genova</p>
+              <p>Control of anthropomorphic hands with tactile sensors for collaborative tasks, in the Humanoid Sensing and Perception group.</p>
+              <div class="tags"><span class="tag">anthropomorphic hands</span><span class="tag">control</span><span class="tag">collaborative tasks</span><span class="tag">perception</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">Sep 2023 – Oct 2024</div>
+            <div class="what">
+              <h3>Research Fellow</h3>
+              <p class="org">Humanoid Sensing and Perception, IIT</p>
+              <p>Control algorithms and grasp planning for the anthropomorphic hand of the ergoCub robot; validation and characterisation of tactile sensor response.</p>
+              <div class="tags"><span class="tag">grasp planning</span><span class="tag">visual feedback</span><span class="tag">tactile feedback</span><span class="tag">iCub</span><span class="tag">ergoCub</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">May 2023 – Jul 2023</div>
+            <div class="what">
+              <h3>Automotive Software Engineer</h3>
+              <p class="org">Teoresi S.p.A., Modena</p>
+              <p>Model-based design with MIL, SIL and unit testing.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">May 2022 – Oct 2022</div>
+            <div class="what">
+              <h3>Master Thesis Intern</h3>
+              <p class="org">ICAROS Center, Naples</p>
+              <p>Control design and development for autonomous suturing with the da Vinci Research Kit.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <ol class="tl">
+          <li>
+            <div class="when">2020 – 2022</div>
+            <div class="what">
+              <h3>MSc, Automation and Robotics Engineering</h3>
+              <p class="org">University of Naples Federico II · 110/110 cum laude</p>
+              <p>Thesis: MPC-based control of the da Vinci Research Kit for the automatic execution of a suturing stitch.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2014 – 2019</div>
+            <div class="what">
+              <h3>BSc, Automation Engineering</h3>
+              <p class="org">University of Naples Federico II · 110/110 cum laude</p>
+              <p>Thesis: Fault diagnosis for discrete event systems.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="events">
+        <h2>Schools &amp; conferences</h2>
+        <ul class="events">
+          <li><div class="when">Dec 2026</div><div><b>IEEE-RAS Humanoids</b> <span>International Conference on Humanoid Robots, Santa Clara, CA</span></div></li>
+          <li><div class="when">Nov 2026</div><div><b>SIAMOC</b> <span>Società Italiana di Analisi del Movimento in Clinica</span></div></li>
+          <li><div class="when">Aug 2026</div><div><b>TSPSS</b> <span>Touch Sensing and Processing Summer School</span></div></li>
+          <li><div class="when">Jun 2026</div><div><b>IEEE ICRA</b> <span>International Conference on Robotics and Automation</span></div></li>
+          <li><div class="when">Jun 2025</div><div><b>A Journey through Deep Learning</b> <span>UniGe MaLGa Summer School</span></div></li>
+          <li><div class="when">May 2024</div><div><b>EECI Graduate School</b> <span>Formal Methods in Control Design: Abstraction, Optimization and Data-driven Approaches</span></div></li>
+        </ul>
+      </section>
+
+      <section id="skills">
+        <h2>Tools</h2>
+        <div class="skills">
+          <div><h3>Languages &amp; libraries</h3><ul><li>C++ · Eigen</li><li>Python</li><li>Matlab · Simulink · Stateflow</li></ul></div>
+          <div><h3>Robotics</h3><ul><li>YARP</li><li>ROS 2</li><li>Gazebo · CoppeliaSim</li><li>iCub · ergoCub · da Vinci Research Kit</li></ul></div>
+          <div><h3>Workflow</h3><ul><li>Git · GitHub</li><li>Docker · Conda · Pixi</li><li>Ubuntu · CREO</li></ul></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer><span>Pasquale Marra · Genova</span><span>Italian (native) · English</span></footer>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', () => {
+    const text = document.getElementById('email').textContent;
+    const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1600); };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected';
+      setTimeout(() => btn.textContent = 'Copy', 1600);
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  const cv = document.getElementById('press-scene');
+  const ctx = cv.getContext('2d');
+  const btnP = document.getElementById('press-btn');
+  const meter = document.getElementById('press-meter');
+  const readoutP = document.getElementById('press-readout');
+  const FMAX = 10;
+  const APPROACH = 0.3;
+  let col = {}, holding = false, u = 0, last = 0, running = false;
+  const BREAK = 9;
+  const RAMP = 2.0 / (APPROACH + (1 - APPROACH) * BREAK / FMAX);
+  let exploded = false, debris = [], boom = 1, boxIn = 1, geo = null;
+  const hex = s => { s = s.trim().replace('#',''); return [0,2,4].map(i => parseInt(s.slice(i,i+2),16)); };
+  const rgb = a => `rgb(${a[0]},${a[1]},${a[2]})`;
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const readColors = () => {
+    const cs = getComputedStyle(document.documentElement), g = k => cs.getPropertyValue(k).trim();
+    col = { lo: hex(g('--heat-lo')), mid: hex(g('--heat-mid')), hi: hex(g('--heat-hi')), ink: g('--ink'), muted: g('--muted'), robot: g('--robot'), trim: g('--robot-trim'), visor: g('--visor'), box: g('--box'), boxEdge: g('--box-edge'), table: g('--table'), tableEdge: g('--table-edge'),
+            line: g('--line'), surface: g('--surface'), accent: g('--accent') };
+  };
+  const ramp = v => v < 0.5 ? mix(col.lo, col.mid, v * 2) : mix(col.mid, col.hi, (v - 0.5) * 2);
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const TIPS = [ { dy: -1, share: 0.3 }, { dy: 0, share: 0.4 }, { dy: 1, share: 0.3 } ];
+  const SMAX = Math.max(...TIPS.map(T => T.share));
+  const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const capsule = (P, Q, wd, fill, edge) => {
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = edge; ctx.lineWidth = wd + 3; ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(Q.x, Q.y); ctx.stroke();
+    ctx.strokeStyle = fill; ctx.lineWidth = wd - 1; ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(Q.x, Q.y); ctx.stroke();
+  };
+  const rrect = (x, y, wd, ht, rad) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, wd, ht, rad) : ctx.rect(x, y, wd, ht); };
+  const ik = (S, W, l1, l2, side) => {
+    const dx = W.x - S.x, dy = W.y - S.y, d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
+    const a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+    const base = Math.atan2(dy, dx);
+    const c1 = { x: S.x + l1 * Math.cos(base + a), y: S.y + l1 * Math.sin(base + a) };
+    const c2 = { x: S.x + l1 * Math.cos(base - a), y: S.y + l1 * Math.sin(base - a) };
+    return (c1.x - S.x) * side > (c2.x - S.x) * side ? c1 : c2;
+  };
+
+  const draw = () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    const cmd = u <= APPROACH ? 0 : (u - APPROACH) / (1 - APPROACH) * FMAX;
+    if (!exploded && cmd > BREAK) explode(w, h);
+    const force = exploded ? 0 : cmd;
+    ctx.save();
+    if (boom < 0.9) { const k = Math.pow((0.9 - boom) / 0.9, 2) * h * 0.06; ctx.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k); }
+    const f = force / FMAX;
+    const reachT = ease(Math.min(u / APPROACH, 1));
+    const cx = w * 0.5, unit = Math.min(w, h);
+    const fw = h * 0.05, r = fw / 2;
+
+    const tBack = h * 0.68, tFront = h * 0.75, tEdge = h * 0.035;
+    const shY = h * 0.33, shX = w * 0.19, torsoW = w * 0.33;
+    ctx.fillStyle = col.robot; ctx.strokeStyle = col.muted; ctx.lineWidth = 1.5;
+    rrect(cx - torsoW / 2, shY - h * 0.05, torsoW, tBack - shY + h * 0.08, unit * 0.06); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col.trim;
+    rrect(cx - torsoW * 0.3, shY + h * 0.06, torsoW * 0.6, h * 0.035, h * 0.017); ctx.fill();
+    ctx.fillStyle = col.line; ctx.strokeStyle = col.muted;
+    rrect(cx - unit * 0.035, shY - h * 0.1, unit * 0.07, h * 0.07, 3); ctx.fill(); ctx.stroke();
+    const headY = h * 0.16, hr = unit * 0.095, look = reachT * h * 0.012;
+    ctx.fillStyle = col.robot; ctx.beginPath(); ctx.ellipse(cx, headY, hr * 0.95, hr, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col.visor; rrect(cx - hr * 0.72, headY - hr * 0.35 + look, hr * 1.44, hr * 0.62, hr * 0.3); ctx.fill();
+    ctx.fillStyle = col.accent;
+    for (const ex of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + ex * hr * 0.33, headY - hr * 0.04 + look * 1.6, hr * 0.09, 0, Math.PI * 2); ctx.fill(); }
+
+    ctx.fillStyle = col.table; ctx.strokeStyle = col.tableEdge; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(w * 0.08, tBack); ctx.lineTo(w * 0.92, tBack); ctx.lineTo(w * 0.99, tFront); ctx.lineTo(w * 0.01, tFront); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col.tableEdge; ctx.fillRect(w * 0.01, tFront, w * 0.98, tEdge);
+    for (const lx of [0.05, 0.92]) ctx.fillRect(w * lx, tFront + tEdge, w * 0.03, h);
+
+    const bw = w * 0.29, bh = h * 0.25, bBottom = h * 0.715, bTop = bBottom - bh;
+    const bx0 = cx - bw / 2, bx1 = cx + bw / 2, midY = bTop + bh * 0.5, sp = fw * 1.25;
+    const tipsF = TIPS.map(T => ({ ...T, fi: f * T.share / SMAX, y: midY + T.dy * sp }));
+    const dentMax = w * 0.025, sig = fw * 0.75;
+    const side = y => tipsF.reduce((acc, T) => acc + dentMax * Math.pow(T.fi, 0.8) * Math.exp(-((y - T.y) ** 2) / (2 * sig * sig)), 0);
+    const bulge = h * 0.02 * Math.pow(f, 0.8);
+    geo = { floor: bBottom, tx0: w * 0.08, tx1: w * 0.92, h };
+    if (!exploded) {
+    ctx.globalAlpha = boxIn;
+    ctx.beginPath();
+    for (let y = bBottom; y >= bTop; y -= 2) ctx.lineTo(bx0 + side(y), y);
+    ctx.quadraticCurveTo(cx, bTop - bulge * 2, bx1 - side(bTop), bTop);
+    for (let y = bTop; y <= bBottom; y += 2) ctx.lineTo(bx1 - side(y), y);
+    ctx.closePath();
+    ctx.fillStyle = col.box; ctx.fill(); ctx.strokeStyle = col.boxEdge; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = col.boxEdge;
+    ctx.globalAlpha *= 0.35;
+    ctx.fillRect(cx - bw * 0.06, bTop - bulge * 0.9, bw * 0.12, bh * 0.45); ctx.globalAlpha = 1;
+    }
+    drawDebris();
+
+    const l1 = h * 0.175, l2 = h * 0.175, hands = [];
+    for (const s of [-1, 1]) {
+      const S = { x: cx + s * shX, y: shY };
+      const contactX = s < 0 ? bx0 + side(midY) : bx1 - side(midY);
+      const fingerL = fw * 0.9, palmW = fw * 1.25, palmH = sp * 2 + fw * 1.3;
+      const touch = { x: contactX + s * (r + fingerL + palmW / 2), y: midY };
+      const rest = { x: cx + s * w * 0.37, y: h * 0.62 };
+      const P = { x: lerp(rest.x, touch.x, reachT), y: lerp(rest.y, touch.y, reachT) };
+      const W = { x: P.x, y: P.y - palmH / 2 };
+      const E = ik(S, W, l1, l2, s);
+      capsule(S, E, fw * 1.7, col.robot, col.muted);
+      capsule(E, W, fw * 1.45, col.robot, col.muted);
+      ctx.fillStyle = col.trim;
+      ctx.beginPath(); ctx.arc(S.x, S.y, fw * 1.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col.robot; ctx.beginPath(); ctx.arc(S.x, S.y, fw * 0.55, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col.line; ctx.strokeStyle = col.muted; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(E.x, E.y, fw * 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col.line; rrect(P.x - palmW / 2, P.y - palmH / 2, palmW, palmH, palmW * 0.35); ctx.fill(); ctx.stroke();
+      for (const T of tipsF) {
+        const tip = { x: P.x - s * (palmW / 2 + fingerL), y: T.y - midY + P.y };
+        capsule({ x: P.x - s * palmW * 0.3, y: tip.y }, tip, fw, col.surface, col.muted);
+        hands.push({ tip, dir: s < 0 ? 0 : Math.PI, fi: T.fi });
+      }
+    }
+
+    const ds = r * 0.9 / 1.4, Lmax = h * 0.09;
+    for (const F of hands) {
+      const a = r * 0.9 * Math.cbrt(F.fi);
+      const th = a > 0 ? Math.asin(Math.min(1, a / r)) : 0;
+      ctx.lineCap = 'butt'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(F.tip.x, F.tip.y, r - 1, F.dir - 0.35 * Math.PI, F.dir + 0.35 * Math.PI);
+      ctx.strokeStyle = rgb(col.lo); ctx.stroke();
+      if (th > 0) {
+        ctx.beginPath(); ctx.arc(F.tip.x, F.tip.y, r - 1, F.dir - th, F.dir + th);
+        ctx.strokeStyle = rgb(ramp(Math.max(0.35, F.fi))); ctx.stroke();
+      }
+      if (force <= 0.05) continue;
+      const p0 = Math.pow(F.fi, 2 / 3);
+      ctx.strokeStyle = ctx.fillStyle = col.accent; ctx.lineCap = 'round';
+      for (let k = -1; k <= 1; k++) {
+        if (Math.abs(k * ds) >= a) continue;
+        const xi = k * ds / a;
+        const ang0 = F.dir + Math.asin(xi * a / r), ang = F.dir + 0.45 * (ang0 - F.dir);
+        const x0 = F.tip.x + r * Math.cos(ang0), y0 = F.tip.y + r * Math.sin(ang0);
+        const nx = Math.cos(ang), ny = Math.sin(ang);
+        const len = Lmax * p0 * Math.sqrt(1 - xi * xi);
+        if (len < 3) continue;
+        const x1 = x0 + nx * len, y1 = y0 + ny * len;
+        const hl = Math.min(7, len * 0.4), hw = hl * 0.55;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - nx * hl * 0.7, y1 - ny * hl * 0.7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - nx * hl - ny * hw, y1 - ny * hl + nx * hw);
+        ctx.lineTo(x1 - nx * hl + ny * hw, y1 - ny * hl - nx * hw);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    ctx.restore();
+    meter.style.width = (f * 100).toFixed(1) + '%';
+    readoutP.textContent = 'F = ' + force.toFixed(1) + ' N';
+  };
+
+  let audio = null;
+  const unlockAudio = () => {
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+    } catch (_) { audio = null; }
+  };
+  const burstSound = () => {
+    if (!audio) return;
+    try {
+      const A = audio, t = A.currentTime + 0.01, sr = A.sampleRate;
+      const brown = sec => {
+        const b = A.createBuffer(2, Math.floor(sr * sec), sr);
+        for (let c = 0; c < 2; c++) {
+          const d = b.getChannelData(c); let last = 0;
+          for (let i = 0; i < d.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+        }
+        return b;
+      };
+      const env = (g, pts) => {
+        g.gain.setValueAtTime(0.0001, t);
+        for (const [dt, v] of pts) g.gain.exponentialRampToValueAtTime(v, t + dt);
+      };
+
+      const master = A.createGain(); master.gain.value = 1.4;
+      const drive = A.createWaveShaper(), curve = new Float32Array(2048);
+      for (let i = 0; i < 2048; i++) { const x = i / 1023.5 - 1; curve[i] = Math.tanh(1.6 * x); }
+      drive.curve = curve;
+      const tone = A.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 700; tone.Q.value = 0.5;
+      const comp = A.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = 0.005; comp.release.value = 0.8;
+      master.connect(drive).connect(tone).connect(comp).connect(A.destination);
+
+      const verb = A.createConvolver(), ir = A.createBuffer(2, Math.floor(sr * 1.4), sr);
+      for (let c = 0; c < 2; c++) {
+        const d = ir.getChannelData(c);
+        for (let i = 0; i < d.length; i++) { const k = i / sr; d[i] = (Math.random() * 2 - 1) * Math.exp(-k * 3.5) * Math.min(1, k / 0.08); }
+      }
+      verb.buffer = ir;
+      const verbLP = A.createBiquadFilter(); verbLP.type = 'lowpass'; verbLP.frequency.value = 350;
+      const wet = A.createGain(); wet.gain.value = 0.8;
+      verb.connect(verbLP).connect(wet).connect(master);
+      const bus = A.createGain(); bus.connect(master); bus.connect(verb);
+
+      const thud = A.createOscillator(), tg = A.createGain();
+      thud.type = 'sine';
+      thud.frequency.setValueAtTime(70, t);
+      thud.frequency.exponentialRampToValueAtTime(22, t + 2.2);
+      env(tg, [[0.02, 1.8], [0.6, 1.0], [3.0, 0.0001]]);
+      thud.connect(tg).connect(bus); thud.start(t); thud.stop(t + 3.1);
+
+      const body = A.createOscillator(), bg = A.createGain();
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(48, t);
+      body.frequency.exponentialRampToValueAtTime(30, t + 2.8);
+      env(bg, [[0.05, 0.7], [1.4, 0.4], [3.3, 0.0001]]);
+      body.connect(bg).connect(bus); body.start(t); body.stop(t + 3.4);
+
+      const blast = A.createBufferSource(); blast.buffer = brown(3);
+      const blp = A.createBiquadFilter(); blp.type = 'lowpass'; blp.Q.value = 0.7;
+      blp.frequency.setValueAtTime(900, t);
+      blp.frequency.exponentialRampToValueAtTime(90, t + 2.2);
+      const blg = A.createGain(); env(blg, [[0.015, 2.2], [0.4, 1.2], [2.5, 0.0001]]);
+      blast.connect(blp).connect(blg).connect(bus); blast.start(t);
+
+      const roar = A.createBufferSource(); roar.buffer = brown(4);
+      const rlp = A.createBiquadFilter(); rlp.type = 'lowpass'; rlp.Q.value = 1.2;
+      rlp.frequency.setValueAtTime(140, t);
+      rlp.frequency.linearRampToValueAtTime(260, t + 1.0);
+      rlp.frequency.exponentialRampToValueAtTime(50, t + 3.6);
+      const rg = A.createGain(); env(rg, [[0.2, 0.6], [1.0, 2.0], [2.2, 1.2], [3.7, 0.0001]]);
+      const wob = A.createOscillator(), wg = A.createGain();
+      wob.frequency.value = 3.5; wg.gain.value = 0.35;
+      const rv = A.createGain(); rv.gain.value = 1;
+      wob.connect(wg).connect(rv.gain); wob.start(t); wob.stop(t + 4);
+      roar.connect(rlp).connect(rg).connect(rv).connect(bus); roar.start(t);
+    } catch (_) {}
+  };
+
+  function explode(w, h) {
+    exploded = true; boom = 0; debris = [];
+    burstSound();
+    const cx = w * 0.5, bw = w * 0.29, bh = h * 0.25, bBottom = h * 0.715, cy = bBottom - bh / 2;
+    const R = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < 16; i++) {
+      const x = cx + R(-0.45, 0.45) * bw, y = cy + R(-0.45, 0.45) * bh;
+      const a = Math.atan2(y - cy - bh * 0.25, x - cx), v = R(0.9, 1.8) * h;
+      const sz = R(0.05, 0.11) * bw, n = 5, pts = [];
+      for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2 + R(-0.4, 0.4); pts.push([Math.cos(t) * sz * R(0.6, 1.1), Math.sin(t) * sz * R(0.5, 0.9)]); }
+      debris.push({ kind: i < 3 ? 'tape' : 'shard', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - R(0.3, 0.8) * h, rot: R(0, 6), vr: R(-12, 12), pts, rest: false });
+    }
+    for (let i = 0; i < 34; i++) {
+      const a = R(0, Math.PI * 2), v = R(0.15, 0.7) * h;
+      debris.push({ kind: 'dust', x: cx + R(-0.3, 0.3) * bw, y: cy + R(-0.3, 0.3) * bh, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.15 * h, r: R(2, 6), life: R(0.5, 1.1), age: 0 });
+    }
+    debris.boomAt = { x: cx, y: cy, R: Math.max(bw, bh) };
+  }
+
+  function stepDebris(dt) {
+    if (!geo) return;
+    const g = geo.h * 3.2;
+    for (const d of debris) {
+      if (d.kind === 'dust') { d.age += dt; d.vx *= 1 - 2.5 * dt; d.vy = d.vy * (1 - 2.5 * dt) - geo.h * 0.05 * dt; d.x += d.vx * dt; d.y += d.vy * dt; continue; }
+      if (d.rest) continue;
+      d.vy += g * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.rot += d.vr * dt;
+      const onTable = d.x > geo.tx0 && d.x < geo.tx1;
+      if (onTable && d.y > geo.floor && d.vy > 0 && d.y - d.vy * dt <= geo.floor + 2) {
+        d.y = geo.floor; d.vy *= -0.3; d.vx *= 0.55; d.vr *= 0.5;
+        if (Math.abs(d.vy) < geo.h * 0.12) { d.vy = 0; d.vx = 0; d.vr = 0; d.rest = true; }
+      }
+    }
+  }
+
+  function drawDebris() {
+    if (!exploded) return;
+    const fade = holding ? 1 : Math.min(1, u * 2.5);
+    const B = debris.boomAt;
+    if (B && boom < 0.35) {
+      const t = boom / 0.35;
+      ctx.globalAlpha = (1 - t) * 0.8; ctx.strokeStyle = col.accent; ctx.lineWidth = 3 * (1 - t) + 1;
+      ctx.beginPath(); ctx.arc(B.x, B.y, B.R * (0.4 + 1.1 * t), 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const d of debris) {
+      if (d.kind === 'dust') {
+        const t = d.age / d.life; if (t >= 1) continue;
+        ctx.globalAlpha = (1 - t) * 0.55 * fade; ctx.fillStyle = col.muted;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (1 + t * 1.5), 0, Math.PI * 2); ctx.fill();
+        continue;
+      }
+      ctx.globalAlpha = fade;
+      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
+      ctx.beginPath(); d.pts.forEach(([px, py], k) => k ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath();
+      ctx.fillStyle = d.kind === 'tape' ? col.boxEdge : col.box; ctx.fill();
+      ctx.strokeStyle = col.boxEdge; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const step = now => {
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0)); last = now;
+    u = holding ? Math.min(1, u + dt / RAMP) : Math.max(0, u - dt / 0.7);
+    if (exploded) {
+      boom += dt; stepDebris(dt);
+      if (!holding && u === 0) { exploded = false; debris = []; boxIn = 0; }
+    } else if (boxIn < 1) boxIn = Math.min(1, boxIn + dt / 0.5);
+    draw();
+    if (holding || u > 0 || exploded || boxIn < 1) requestAnimationFrame(step); else running = false;
+  };
+  const kick = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+  const start = e => { if (e) e.preventDefault(); unlockAudio(); holding = true; btnP.setAttribute('aria-pressed', 'true'); kick(); };
+  const stop = () => { if (!holding) return; holding = false; btnP.setAttribute('aria-pressed', 'false'); kick(); };
+
+  for (const el of [btnP, cv]) {
+    el.addEventListener('pointerdown', e => { el.setPointerCapture?.(e.pointerId); start(e); });
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointercancel', stop);
+    el.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  btnP.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); });
+  btnP.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+  btnP.addEventListener('blur', stop);
+
+  readColors(); resize(); draw();
+  addEventListener('resize', () => { resize(); draw(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
+  new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+</body>
+</html>
